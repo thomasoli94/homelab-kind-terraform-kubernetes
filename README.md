@@ -1,10 +1,34 @@
-# homelab k8s
+# Kubernetes Homelab | DevOps & SRE
 
-Homelab local para estudar Kubernetes usando kind, Ansible e manifests Kubernetes.
+Laboratório local, sem provisionar nuvem, para subir um cluster Kubernetes, publicar uma aplicação e observar como o cluster reage quando uma verificação de saúde falha.
 
-O projeto provisiona a toolchain base, cria um cluster kind multi-node e inclui uma aplicacao Flask de demonstracao com ConfigMap, Secret, Deployment, probes e Service.
+**Stack:** kind · Kubernetes · Ansible · Docker · Python/Flask  
+**Escopo:** ambiente de prática para Linux/WSL2; não representa infraestrutura de produção.
 
-## Estrutura
+## O que vale explorar
+
+| Caso | Onde olhar | O que demonstra |
+|---|---|---|
+| Cluster com três nós | [Configuração do kind](ansible/templates/kind-config.yaml.j2) | 1 control plane e 2 workers provisionados via Ansible |
+| Deploy da aplicação | [Manifests](kubernetes/app-demo/) | ConfigMap, Secret fictício, Deployment e Service |
+| Saúde da aplicação | [Código da aplicação](apps/app-demo/app.py) | Readiness decide se o pod recebe tráfego; liveness pode fazer o kubelet reiniciar o container |
+
+```text
+Ansible → cluster kind → Deployment Flask → Service ClusterIP → port-forward local
+```
+
+> **English summary:** A local Kubernetes lab covering multi-node bootstrap, container deployment, configuration, service exposure, and health probes. No cloud account or real credentials required.
+
+## Laboratórios de portfólio
+
+| Laboratório | O que você pode reproduzir |
+|---|---|
+| [SRE: rollout travado e rollback](labs/sre-rollout/) | Falha de readiness em kind, diagnóstico com eventos e validação de recuperação |
+| [FinOps: relatório de custos por assinatura](labs/finops-custos/) | CLI Python com dados fictícios, top 10 por assinatura e testes de isolamento |
+
+Quer ver uma stack com métricas além do Kubernetes? Confira o [projeto Go com Prometheus e Grafana](https://github.com/thomasoli94/desafio-korp).
+
+## Estrutura do homelab
 
 ```text
 .

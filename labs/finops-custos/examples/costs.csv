@@ -1,0 +1,16 @@
+month,subscription_id,service,cost_brl
+2026-10,sub-a,Compute,12.00
+2026-10,sub-a,Compute,3.00
+2026-10,sub-a,Database,11.00
+2026-10,sub-a,Storage,10.00
+2026-10,sub-a,Networking,9.00
+2026-10,sub-a,Backup,8.00
+2026-10,sub-a,Functions,7.00
+2026-10,sub-a,Queues,6.00
+2026-10,sub-a,Monitoring,5.00
+2026-10,sub-a,Gateway,4.00
+2026-10,sub-a,Registry,3.00
+2026-10,sub-a,KeyStore,2.00
+2026-10,sub-a,Scheduler,1.00
+2026-10,sub-b,UniqueLabService,42.00
+2026-09,sub-a,OutsideWindow,99.00
